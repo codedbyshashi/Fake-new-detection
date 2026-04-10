@@ -1,0 +1,193 @@
+Future Improvements
+===================
+
+1. BERT-Based Model
+-------------------
+
+The current TF-IDF model is fast and explainable, but future versions can use transformer models such as:
+
+- BERT
+- RoBERTa
+- DistilBERT
+- XLM-RoBERTa for multilingual detection
+
+Benefits:
+
+- Better semantic understanding
+- Stronger multilingual performance
+- Better handling of context
+- Improved generalization
+
+Tradeoff:
+
+- Requires more compute
+- Slower inference
+- More complex deployment
+
+2. Real-Time News API Integration
+---------------------------------
+
+The system can integrate with APIs such as:
+
+- NewsAPI
+- GDELT
+- RSS feeds
+- Fact-checking databases
+
+This would allow automatic monitoring of live news articles.
+
+3. Explainable AI Improvements
+------------------------------
+
+Current explanations are based on influential TF-IDF terms. Future improvements can include:
+
+- SHAP explanations
+- LIME explanations
+- Highlighted text spans
+- Per-word contribution scores
+- Source credibility scoring
+
+This would make the system more transparent for users.
+
+4. Source Credibility Analysis
+------------------------------
+
+The system can evaluate the credibility of the source domain.
+
+Possible signals:
+
+- Domain age
+- Known source reputation
+- HTTPS availability
+- Previous misinformation history
+- Author profile
+- Citation quality
+
+This should be treated as a separate signal, not the only basis for prediction.
+
+5. Claim Verification
+---------------------
+
+A stronger fake news system should extract factual claims and verify them against trusted sources.
+
+Example:
+
+Article claim:
+
+"A new policy was passed today."
+
+Verification:
+
+- Check government websites
+- Check trusted news sources
+- Check official press releases
+
+6. User Authentication
+----------------------
+
+Authentication can be added for:
+
+- Admin dashboard
+- User-specific history
+- Role-based access
+- Secure feedback moderation
+
+7. Admin Dashboard
+------------------
+
+An admin dashboard can show:
+
+- Total predictions
+- Fake vs real distribution
+- Low-confidence articles
+- Feedback records
+- Model performance metrics
+- Most common influential terms
+
+8. Automated Retraining Pipeline
+--------------------------------
+
+Feedback data can be reviewed and used to retrain the model.
+
+Pipeline:
+
+1. Collect feedback.
+2. Validate labels.
+3. Merge approved feedback with training data.
+4. Retrain model.
+5. Compare new model with old model.
+6. Deploy only if performance improves.
+
+9. Model Versioning
+-------------------
+
+Future versions should track:
+
+- Model version
+- Training dataset version
+- Training date
+- Metrics
+- Feature extraction method
+
+Tools such as MLflow can be used.
+
+10. Deployment Improvements
+---------------------------
+
+The project can be deployed using:
+
+- Docker
+- Docker Compose
+- Nginx reverse proxy
+- Gunicorn/Uvicorn workers
+- Cloud database
+- CI/CD pipeline
+
+Production concerns:
+
+- Environment variables
+- HTTPS
+- Rate limiting
+- Logging
+- Monitoring
+- Error tracking
+
+11. Better Multilingual Support
+-------------------------------
+
+The current system supports multilingual embeddings as an optional mode. Future improvements can include:
+
+- Automatic language detection
+- Language-specific preprocessing
+- XLM-RoBERTa classification
+- Multilingual fake news datasets
+
+12. Security Improvements
+-------------------------
+
+Important security improvements:
+
+- Validate and sanitize source URLs
+- Block internal network URLs to prevent SSRF
+- Add request size limits
+- Add API rate limiting
+- Avoid storing sensitive data in plain text
+- Move database credentials to environment variables
+
+13. Testing Improvements
+------------------------
+
+Future tests should include:
+
+- Unit tests for preprocessing
+- API tests for /predict and /feedback
+- Database integration tests
+- Frontend component tests
+- Model inference smoke tests
+
+14. Interview Talking Point
+---------------------------
+
+A strong way to explain future improvements:
+
+"The current system is a complete baseline with an explainable ML pipeline and production-style API structure. The next step would be to improve factual grounding by combining the classifier with source reputation, claim extraction, external verification, and human feedback-based retraining."

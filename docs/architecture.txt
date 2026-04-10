@@ -1,0 +1,186 @@
+Architecture
+============
+
+System Overview
+---------------
+
+The Fake News Detection System follows a full-stack architecture:
+
+- React frontend for user interaction
+- FastAPI backend for API and business logic
+- scikit-learn ML pipeline for prediction
+- MySQL database for persistence
+- CSV fallback for feedback
+
+Component Diagram
+-----------------
+
+User
+ |
+ v
+React Frontend
+ |
+ | POST /predict
+ v
+FastAPI Backend
+ |
+ | if source_url exists
+ v
+Article Extraction Service
+ |
+ v
+NLP Preprocessing
+ |
+ v
+TF-IDF Vectorizer
+ |
+ v
+Trained ML Model
+ |
+ v
+Prediction + Confidence + Reasons
+ |
+ v
+MySQL Storage
+ |
+ v
+React Result UI
+
+Frontend: React
+---------------
+
+The frontend is responsible for:
+
+- Collecting user input
+- Accepting pasted article text
+- Accepting source URL
+- Selecting language
+- Setting confidence threshold
+- Sending POST requests to FastAPI
+- Displaying prediction result
+- Displaying confidence score
+- Displaying explanation reasons
+- Collecting user feedback
+- Showing browser-session history
+
+The frontend uses:
+
+- React functional components
+- React hooks
+- Tailwind CSS
+- Fetch API
+
+Backend: FastAPI
+----------------
+
+The backend is responsible for:
+
+- Validating request payloads
+- Handling CORS
+- Extracting article text from URLs
+- Running model prediction
+- Applying threshold logic
+- Returning structured JSON responses
+- Saving predictions to MySQL
+- Saving feedback to MySQL and CSV
+
+Main backend files:
+
+- app/main.py
+- app/routes/predict_route.py
+- app/services/article_extractor.py
+- app/database.py
+
+Machine Learning Layer
+----------------------
+
+The ML layer contains:
+
+- Dataset download script
+- Preprocessing utilities
+- Training script
+- Prediction wrapper
+- Saved model artifacts
+
+Main ML files:
+
+- app/model/download_dataset.py
+- app/model/preprocessing.py
+- app/model/train.py
+- app/model/predict.py
+
+Model Training Architecture
+---------------------------
+
+Training flow:
+
+1. Load dataset.
+2. Clean missing values.
+3. Combine title and text.
+4. Normalize labels.
+5. Preprocess text.
+6. Split into train and test sets.
+7. Train multiple models.
+8. Evaluate each model.
+9. Select best model by F1-score.
+10. Save model artifacts.
+11. Generate confusion matrix.
+
+Models compared:
+
+- Logistic Regression
+- Naive Bayes
+- SVM
+
+Database Layer
+--------------
+
+The database layer uses SQLAlchemy with MySQL.
+
+Tables:
+
+1. predictions
+
+   Stores every model prediction.
+
+   Fields include:
+
+   - text
+   - source_url
+   - prediction
+   - raw_prediction
+   - confidence
+   - language
+   - threshold
+   - created_at
+
+2. feedback
+
+   Stores user feedback for retraining.
+
+   Fields include:
+
+   - text
+   - source_url
+   - user_label
+   - prediction
+   - confidence
+   - language
+   - created_at
+
+Why This Architecture Is Good
+-----------------------------
+
+This architecture is practical because:
+
+- Frontend and backend are separated.
+- ML code is modular.
+- Model training is separate from inference.
+- Database logic is isolated.
+- API responses are structured.
+- The system can be extended later.
+
+Interview Explanation
+---------------------
+
+In an interview, this architecture can be explained as a production-style ML application where the model is not just a notebook. It is trained offline, saved as an artifact, loaded by a backend service, exposed through REST APIs, connected to a frontend, and supported by persistent storage.

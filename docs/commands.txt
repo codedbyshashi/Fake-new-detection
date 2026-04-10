@@ -1,0 +1,100 @@
+Commands
+========
+
+Project Root
+------------
+
+Always run backend commands from:
+
+D:\Fake new detection
+
+Go to project root:
+
+cd "D:\Fake new detection"
+
+Activate Python Environment
+---------------------------
+
+.\app\.venv\Scripts\Activate.ps1
+
+Install Backend Dependencies
+----------------------------
+
+pip install -r app\requirements.txt
+
+Create MySQL Database
+---------------------
+
+Open MySQL:
+
+mysql -u root -p
+
+Enter password:
+
+Shashi@8195
+
+Create database:
+
+CREATE DATABASE IF NOT EXISTS fake_news_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;
+
+Optional MySQL Environment Variables
+------------------------------------
+
+$env:MYSQL_USER="root"
+$env:MYSQL_PASSWORD="Shashi@8195"
+$env:MYSQL_HOST="localhost"
+$env:MYSQL_PORT="3306"
+$env:MYSQL_DATABASE="fake_news_detection"
+
+Download Dataset
+----------------
+
+python app\model\download_dataset.py
+
+Train Model with TF-IDF
+-----------------------
+
+python app\model\train.py --data data\isot_fake_news.csv --language english --features tfidf --oversample
+
+Train Model with Multilingual Embeddings
+----------------------------------------
+
+python app\model\train.py --data data\isot_fake_news.csv --features embeddings --oversample
+
+Run Backend Server
+------------------
+
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+Backend URL:
+
+http://localhost:8000
+
+API Docs:
+
+http://localhost:8000/docs
+
+Run Frontend
+------------
+
+cd "D:\Fake new detection\frontend"
+npm install
+npm run dev
+
+Frontend URL:
+
+http://localhost:5173
+
+Build Frontend
+--------------
+
+cd "D:\Fake new detection\frontend"
+npm run build
+
+Verify Python Files
+-------------------
+
+cd "D:\Fake new detection"
+.\app\.venv\Scripts\Activate.ps1
+python -m compileall app

@@ -1,0 +1,157 @@
+Preprocessing and Dataset
+=========================
+
+Dataset Description
+-------------------
+
+The project uses the ISOT Fake News Dataset. It contains separate fake and real news CSV files that are combined into one training dataset.
+
+Prepared dataset path:
+
+data/isot_fake_news.csv
+
+Prepared dataset columns:
+
+- title
+- text
+- label
+
+Labels:
+
+- FAKE
+- REAL
+
+Dataset size after preparation:
+
+- Total rows: 44,267
+- FAKE rows: 22,851
+- REAL rows: 21,416
+
+Why This Dataset Is Useful
+--------------------------
+
+The dataset is large enough for a serious text classification project and is commonly used for fake news detection experiments.
+
+It contains full article text, not only headlines, which helps the model learn richer language patterns.
+
+Data Cleaning Steps
+-------------------
+
+The dataset preparation script:
+
+1. Downloads Fake.csv and True.csv.
+2. Assigns label FAKE to fake articles.
+3. Assigns label REAL to true articles.
+4. Keeps only title and text columns.
+5. Removes rows with missing text.
+6. Fills missing titles with empty strings.
+7. Combines the data into one CSV.
+8. Shuffles the rows.
+
+Training Data Format
+--------------------
+
+Each row contains:
+
+title:
+The article headline.
+
+text:
+The full news article body.
+
+label:
+The target class, either FAKE or REAL.
+
+NLP Preprocessing Steps
+-----------------------
+
+1. Lowercasing
+
+   Converts all text to lowercase so words like "News" and "news" are treated the same.
+
+2. URL Removal
+
+   Removes links because URLs can add noise to the model.
+
+3. Punctuation Removal
+
+   Removes symbols such as commas, periods, and exclamation marks.
+
+4. Number Removal
+
+   Removes numeric values to reduce sparse features.
+
+5. Tokenization
+
+   Splits text into individual words.
+
+6. Stopword Removal
+
+   Removes common words such as "the", "is", "and", and "of".
+
+7. Lemmatization
+
+   Converts words into their base form.
+
+   Example:
+
+   - claims -> claim
+   - running -> run
+
+Feature Engineering
+-------------------
+
+The project uses TF-IDF vectorization.
+
+Configuration:
+
+- max_features = 5000
+- ngram_range = (1, 2)
+
+This means the vectorizer uses:
+
+- Unigrams: single words
+- Bigrams: two-word phrases
+
+Why TF-IDF?
+-----------
+
+TF-IDF is a strong baseline for text classification because it:
+
+- Is fast
+- Is explainable
+- Works well with linear models
+- Does not require GPU hardware
+- Produces interpretable feature weights
+
+Train-Test Split
+----------------
+
+The dataset is split into:
+
+- 80% training data
+- 20% testing data
+
+The split is stratified so FAKE and REAL labels remain balanced in both training and testing sets.
+
+Class Imbalance Handling
+------------------------
+
+The project handles class imbalance using:
+
+- class_weight = balanced for supported models
+- optional random oversampling
+
+Oversampling can be enabled using:
+
+python app/model/train.py --data data/isot_fake_news.csv --language english --features tfidf --oversample
+
+Evaluation Outputs
+------------------
+
+After training, the system saves:
+
+- Best model: app/model/model.pkl
+- TF-IDF vectorizer: app/model/vectorizer.pkl
+- Metrics: app/model/metrics.csv
+- Confusion matrix: app/model/confusion_matrix.png

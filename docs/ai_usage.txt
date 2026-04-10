@@ -1,0 +1,170 @@
+AI and NLP Usage
+================
+
+How AI/NLP Is Used
+------------------
+
+The project uses Natural Language Processing and supervised machine learning to classify news articles as FAKE or REAL. The AI pipeline learns from labeled examples of fake and real news articles.
+
+The main stages are:
+
+1. Clean the raw article text.
+2. Convert text into numerical features.
+3. Train classification models.
+4. Compare model performance.
+5. Save the best model.
+6. Use the saved model through a FastAPI endpoint.
+
+Text Preprocessing
+------------------
+
+Raw news text contains punctuation, mixed casing, stopwords, URLs, numbers, and repeated formatting noise. Preprocessing helps normalize the input before feature extraction.
+
+The project performs:
+
+- Lowercasing
+- URL removal
+- Punctuation removal
+- Number removal
+- Tokenization
+- Stopword removal
+- Lemmatization for English text
+
+Example:
+
+Original text:
+
+"BREAKING: Scientists claim miracle cure discovered!!!"
+
+After preprocessing:
+
+"breaking scientist claim miracle cure discovered"
+
+Tokenization
+------------
+
+Tokenization splits text into smaller units, usually words. This allows the system to analyze the frequency and importance of words or phrases.
+
+Example:
+
+"Government announces new policy"
+
+Tokens:
+
+- government
+- announces
+- new
+- policy
+
+Stopword Removal
+----------------
+
+Stopwords are common words such as "the", "is", "and", and "to". These words often add little meaning in classification tasks.
+
+Removing them helps the model focus on more useful words.
+
+Lemmatization
+-------------
+
+Lemmatization converts words to their base form.
+
+Examples:
+
+- running -> run
+- studies -> study
+- claims -> claim
+
+This reduces vocabulary size and helps the model treat related word forms as similar.
+
+TF-IDF Vectorization
+--------------------
+
+Machine learning models cannot directly understand raw text. TF-IDF converts text into numerical features.
+
+TF-IDF stands for Term Frequency-Inverse Document Frequency.
+
+It gives higher importance to words that:
+
+- Appear frequently in one document
+- Do not appear too frequently across all documents
+
+This is useful because words that appear everywhere are less informative, while words that strongly identify fake or real articles become more important.
+
+The project uses:
+
+- max_features = 5000
+- unigram and bigram features
+
+Unigrams are single words.
+
+Example:
+
+"government"
+
+Bigrams are two-word phrases.
+
+Example:
+
+"breaking news"
+
+Logistic Regression Model
+-------------------------
+
+Logistic Regression is a classic and reliable classification model. It works well with TF-IDF features because text data often becomes high-dimensional and sparse.
+
+Advantages:
+
+- Fast to train
+- Easy to explain
+- Works well for text classification
+- Produces probability scores
+- Good baseline for interviews and production prototypes
+
+Other Models Used
+-----------------
+
+The training pipeline also compares:
+
+- Logistic Regression
+- Naive Bayes
+- SVM
+
+The best model is selected automatically using F1-score.
+
+Why These Techniques Were Chosen
+--------------------------------
+
+TF-IDF with linear classifiers is a strong traditional NLP baseline. It is:
+
+- Efficient
+- Explainable
+- Easy to deploy
+- Suitable for CPU-based systems
+- Good for interview demonstration
+
+This approach is practical when the goal is to build a complete working system without requiring expensive GPU infrastructure.
+
+Multilingual Support
+--------------------
+
+The project includes an optional embeddings mode using a multilingual sentence-transformer model. In this mode, article text is converted into dense semantic embeddings instead of TF-IDF vectors.
+
+This is useful for multiple languages because multilingual embedding models can map different languages into a shared semantic space.
+
+Limitations of the AI Model
+---------------------------
+
+The model has important limitations:
+
+- It does not perform true fact-checking against external evidence.
+- It may learn dataset-specific writing patterns.
+- It can be fooled by carefully written misinformation.
+- It may not generalize well to breaking news.
+- It may be biased if the training dataset is biased.
+- URL extraction depends on website structure.
+- Confidence does not guarantee factual correctness.
+
+Interview Note
+--------------
+
+In interviews, explain that this system is not a final truth engine. It is a decision-support tool. A production fake news system should combine machine learning, source reputation, claim verification, fact-checking APIs, human review, and continuous retraining.

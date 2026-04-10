@@ -1,0 +1,130 @@
+System Workflow
+===============
+
+High-Level Flow
+---------------
+
+1. User enters news text or a source URL.
+2. Frontend sends the request to FastAPI.
+3. Backend extracts text if a URL is provided.
+4. Backend preprocesses the text.
+5. TF-IDF vectorizer converts text into numerical features.
+6. Trained model predicts FAKE or REAL.
+7. Confidence threshold is applied.
+8. API returns prediction, confidence, and reasons.
+9. Frontend displays the result.
+10. Prediction and feedback can be stored for future analysis.
+
+Step 1: User Input
+------------------
+
+The user can provide:
+
+- Pasted article text
+- Source URL
+- Language
+- Confidence threshold
+
+At least one of text or source URL is required.
+
+Step 2: URL Extraction
+----------------------
+
+If the user provides only a URL, the backend downloads the page and extracts readable article text.
+
+This is done using trafilatura, which removes most navigation menus, ads, comments, and unrelated page content.
+
+If extraction fails, the backend returns a clear error message.
+
+Step 3: Preprocessing
+---------------------
+
+For TF-IDF mode, the backend applies NLP preprocessing:
+
+- Convert text to lowercase
+- Remove URLs
+- Remove punctuation
+- Remove numbers
+- Tokenize words
+- Remove stopwords
+- Lemmatize English words
+
+This produces cleaner text for feature extraction.
+
+Step 4: Feature Extraction
+--------------------------
+
+The cleaned text is converted into a TF-IDF vector.
+
+The vector represents important words and phrases from the article.
+
+The system uses up to 5000 features, including:
+
+- Single words
+- Two-word phrases
+
+Step 5: Model Prediction
+------------------------
+
+The trained model receives the TF-IDF vector and predicts class probabilities.
+
+Example:
+
+- FAKE: 0.91
+- REAL: 0.09
+
+The class with the highest probability becomes the raw prediction.
+
+Step 6: Confidence Threshold
+----------------------------
+
+The system compares the highest probability against the user-defined threshold.
+
+Example:
+
+- Raw prediction: FAKE
+- Confidence: 0.62
+- Threshold: 0.70
+- Final prediction: UNCERTAIN
+
+This avoids overconfident output when the model is unsure.
+
+Step 7: Explanation Generation
+------------------------------
+
+For TF-IDF models, the backend identifies influential words and phrases that contributed to the prediction.
+
+The API returns these as simple explanation reasons.
+
+Step 8: Output Generation
+-------------------------
+
+The backend returns:
+
+- Prediction
+- Confidence
+- Language
+- Threshold
+- Reasons
+- Source URL
+- Analyzed text preview
+
+Step 9: Frontend Display
+------------------------
+
+The React frontend displays:
+
+- Fake News, Real News, or Uncertain result
+- Confidence percentage
+- Reasoning section
+- Extracted article preview when URL analysis is used
+- Feedback buttons
+
+Step 10: Storage
+----------------
+
+Predictions are stored in MySQL.
+
+Feedback is stored in MySQL and also saved to CSV as a fallback.
+
+This creates a foundation for future model retraining.

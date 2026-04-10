@@ -1,0 +1,143 @@
+Features
+========
+
+1. Text Input Analysis
+----------------------
+
+Users can paste a full news article into the frontend textarea. The text is sent to the FastAPI backend for preprocessing and prediction.
+
+This is the most reliable input mode because the backend receives the exact content that should be analyzed.
+
+2. Source URL Analysis
+----------------------
+
+Users can provide a news article URL. If no text is pasted, the backend fetches the URL and extracts readable article text using trafilatura.
+
+This makes the system easier to use because the user does not always need to manually copy article content.
+
+3. Fake or Real Prediction
+--------------------------
+
+The system predicts one of:
+
+- FAKE
+- REAL
+- UNCERTAIN
+
+`UNCERTAIN` is returned when the model confidence is below the selected threshold.
+
+4. Confidence Score
+-------------------
+
+The API returns a confidence score between 0 and 1.
+
+Example:
+
+0.91 means the model is 91% confident in its selected class.
+
+This helps users understand how strongly the model supports its prediction.
+
+5. Confidence Threshold
+-----------------------
+
+The frontend allows users to set a confidence threshold.
+
+Example:
+
+- Threshold: 0.70
+- Model confidence: 0.62
+- Final prediction: UNCERTAIN
+
+This is useful in real-world systems where low-confidence predictions should not be treated as final decisions.
+
+6. Explanation Reasons
+----------------------
+
+The backend returns explanation reasons for each prediction.
+
+For TF-IDF models, the system identifies influential words or phrases that contributed to the prediction. This improves transparency and makes the result easier to defend in interviews.
+
+7. API Support
+--------------
+
+The FastAPI backend exposes clean API endpoints:
+
+- GET /health
+- POST /predict
+- POST /feedback
+
+FastAPI also provides automatic Swagger documentation at:
+
+http://localhost:8000/docs
+
+8. Feedback Mechanism
+---------------------
+
+Users can submit feedback by marking the current text as FAKE or REAL.
+
+The feedback includes:
+
+- Text
+- Source URL
+- User label
+- System prediction
+- Confidence score
+- Language
+
+This data can be used later for retraining or error analysis.
+
+9. MySQL Storage
+----------------
+
+The backend stores prediction records and feedback records in MySQL.
+
+Tables:
+
+- predictions
+- feedback
+
+This makes the project closer to a production backend system rather than a simple demo.
+
+10. CSV Fallback for Feedback
+-----------------------------
+
+Feedback is also saved to:
+
+app/feedback.csv
+
+This helps during development when MySQL is unavailable.
+
+11. History Tracking
+--------------------
+
+The frontend tracks recent predictions during the current browser session.
+
+The history section displays:
+
+- Text preview
+- Prediction
+- Confidence score
+- Language
+- Source URL when available
+
+12. Model Comparison
+--------------------
+
+The training script compares:
+
+- Logistic Regression
+- Naive Bayes
+- SVM
+
+Metrics are saved to:
+
+app/model/metrics.csv
+
+13. Confusion Matrix Visualization
+----------------------------------
+
+The training script generates:
+
+app/model/confusion_matrix.png
+
+This helps explain model performance visually during interviews.

@@ -1,0 +1,69 @@
+Commands for this project
+
+Your virtual environment is currently here:
+D:\Fake new detection\app\.venv
+
+Always run backend commands from the project root:
+D:\Fake new detection
+
+1. Activate environment
+
+cd "D:\Fake new detection"
+.\app\.venv\Scripts\Activate.ps1
+
+2. Install backend dependencies
+
+pip install -r app\requirements.txt
+
+3. Create MySQL database
+
+mysql -u root -p
+
+Then enter your password:
+Shashi@8195
+
+Inside MySQL, run:
+
+CREATE DATABASE IF NOT EXISTS fake_news_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;
+
+Optional environment variables if your MySQL settings change:
+
+$env:MYSQL_USER="root"
+$env:MYSQL_PASSWORD="Shashi@8195"
+$env:MYSQL_HOST="localhost"
+$env:MYSQL_PORT="3306"
+$env:MYSQL_DATABASE="fake_news_detection"
+
+4. Train model
+
+Download and prepare the large ISOT Fake/Real News dataset:
+
+python app\model\download_dataset.py
+
+Then train with the prepared dataset:
+
+python app\model\train.py --data "data\isot_fake_news.csv" --language english --features tfidf --oversample
+
+Optional multilingual embeddings training:
+
+python app\model\train.py --data "data\isot_fake_news.csv" --features embeddings --oversample
+
+5. Run backend
+
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+6. Run frontend
+
+cd "D:\Fake new detection\frontend"
+npm install
+npm run dev
+
+Frontend URL:
+http://localhost:5173
+
+Backend URL:
+http://localhost:8000
+
+API docs:
+http://localhost:8000/docs
